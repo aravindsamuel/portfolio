@@ -11,7 +11,7 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "rounded-sm bg-violet text-white hover:bg-violet-press",
   secondary: "rounded-sm border border-line-2 text-fg hover:border-fg-2",
-  text: "min-h-11 border-b border-line-2 pb-0.5 text-fg hover:border-violet-hi active:scale-100",
+  text: "min-h-11 gap-1 underline decoration-line-2 decoration-1 underline-offset-[6px] text-fg hover:decoration-violet-hi active:scale-100",
 };
 
 const sizes: Record<Size, string> = {

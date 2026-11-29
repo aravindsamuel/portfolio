@@ -230,6 +230,46 @@
     border-width: 0 1px 1px 0;
   }
 
+  /* Capabilities: columns split by hairlines; 2 → 3 → 5 columns. */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cap-grid > * {
+    border-top: 1px solid var(--color-line);
+    padding: 20px 16px 24px 0;
+  }
+  .cap-grid > :nth-child(2n) {
+    border-left: 1px solid var(--color-line);
+    padding-left: 16px;
+  }
+  @media (min-width: 768px) {
+    .cap-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cap-grid > * {
+      border-left: 1px solid var(--color-line);
+      padding-left: 20px;
+    }
+    .cap-grid > :nth-child(3n + 1) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  @media (min-width: 1024px) {
+    .cap-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .cap-grid > :nth-child(3n + 1) {
+      border-left: 1px solid var(--color-line);
+      padding-left: 20px;
+    }
+    .cap-grid > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
   /*
    * Section reveal: pure CSS scroll-driven animation. Content is fully visible
    * without support, without JS, and with reduced motion.

@@ -183,3 +183,16 @@ Needed from you:
   Recommendation: **(a) now**, since it has no new account and no domain requirement. Switch to Resend if you add a domain.
 - **B2. Commits.** One local commit per stage on `redesign`, never pushed without your approval?
 - **B3. Testing tools.** OK to install Playwright's Chromium (~150 MB, dev-only) for the responsive, accessibility and console checks? Chrome isn't at the default install path on this machine.
+
+---
+
+## 6. Progress log
+
+| Stage | Commit | Status |
+|---|---|---|
+| 1 Scaffold | `8e2b198` | Done |
+| 2 Content layer | `65b4346` | Done: 31 pending items listed by `npm run content:check` |
+| 3 Primitives + chrome | `af773dd` | Done |
+| 4 Home sections | see `git log` | Done. Work and Contact are prepared with pending gaps (Stages 5–6). |
+
+**Budget revision.** Measured first-load JS on the home page is 184 KB gzipped. About 170 KB of that is the Next.js 16 / React 19 runtime, and app code is about 14 KB. The original ≤ 90 KB target isn't reachable on this stack. Proposed new target: framework + app ≤ 190 KB gzipped, with app code ≤ 25 KB, to be re-checked with a bundle analyzer in Stage 9. CSS is 8.6 KB gzipped (target ≤ 12 KB, met).

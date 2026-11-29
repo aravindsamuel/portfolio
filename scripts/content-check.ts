@@ -5,7 +5,12 @@
  */
 import { profile } from "../src/content/profile";
 import { experience } from "../src/content/experience";
-import { featured, playground, coffeeFramesNote, playgroundReposNote } from "../src/content/projects";
+import {
+  featured,
+  playground,
+  coffeeFramesNote,
+  playgroundReposNote,
+} from "../src/content/projects";
 import { skillsPendingNote } from "../src/content/skills";
 
 type Found = { path: string; note: string };

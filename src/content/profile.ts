@@ -78,7 +78,7 @@ export const profile = {
     {
       kind: "Degree",
       title: "Bachelor of Engineering",
-      field: pending("Field of study for the B.E. (not stated on the résumé)."),
+      field: pending("Field of study for the B.E. (not stated on the résumé).") as Fact<string>,
       institution: "Anand Institute of Higher Technology",
       period: "2018 – 2022",
       detail: "CGPA 8.34",

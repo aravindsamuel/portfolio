@@ -15,7 +15,7 @@ export default function NotFound() {
       <p>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center border-b border-line-2 pb-0.5 text-fg transition-colors hover:border-violet-hi"
+          className="inline-flex min-h-11 items-center gap-1 text-fg underline decoration-line-2 decoration-1 underline-offset-[6px] transition-colors hover:decoration-violet-hi"
         >
           Back to the home page →
         </Link>
