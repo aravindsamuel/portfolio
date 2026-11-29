@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main id="main" className="container-page grid min-h-[70vh] content-center gap-6 py-24">
       <p className="text-label text-fg-3">Error 404</p>
-      <h1 className="text-display-l max-w-[20ch]">
+      <h1 className="max-w-[20ch] text-display-l">
         This page doesn&apos;t <span className="serif-accent">exist.</span>
       </h1>
       <p className="max-w-[52ch] text-fg-2">

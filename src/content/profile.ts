@@ -40,7 +40,9 @@ export const profile = {
     { layer: "Infrastructure", items: "AWS EC2 · RDS · S3" },
   ],
 
-  availability: pending("Availability wording, e.g. “Open to full-time roles”, or keep hidden.") as Fact<string>,
+  availability: pending(
+    "Availability wording, e.g. “Open to full-time roles”, or keep hidden.",
+  ) as Fact<string>,
   location: pending("City to show publicly, or keep hidden.") as Fact<string>,
 
   email: pending(

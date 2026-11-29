@@ -82,7 +82,9 @@ export const featured: FeaturedProject[] = [
     role: pending("Your role, e.g. solo design and development."),
     year: pending("Year built."),
     stack: ["React", "JavaScript", "Bootstrap", "CSS"],
-    challenges: pending("2–3 real engineering challenges, e.g. chart data handling, responsive tables."),
+    challenges: pending(
+      "2–3 real engineering challenges, e.g. chart data handling, responsive tables.",
+    ),
     outcome: pending("Optional verified outcome. Omitted otherwise."),
     links: [{ label: "Live demo", href: "https://aravindsamuel.github.io/admin/" }],
     pendingLinks: [pending("Public GitHub repository URL, if any.")],
@@ -90,7 +92,9 @@ export const featured: FeaturedProject[] = [
       type: "image",
       image: "admin-dashboard",
       alt: "Admin Dashboard with user, order, earnings and balance cards, a total revenue gauge and a 12-month revenue chart.",
-      note: pending("Re-capture the screenshot: the current one shows a broken avatar image (cropped out for now)."),
+      note: pending(
+        "Re-capture the screenshot: the current one shows a broken avatar image (cropped out for now).",
+      ),
     },
   },
   {
@@ -101,7 +105,9 @@ export const featured: FeaturedProject[] = [
     role: pending("Your role, e.g. solo designer."),
     year: pending("Year designed."),
     stack: ["Figma"],
-    challenges: pending("Design challenges or decisions worth describing. Was this a course brief, personal concept or client work?"),
+    challenges: pending(
+      "Design challenges or decisions worth describing. Was this a course brief, personal concept or client work?",
+    ),
     outcome: pending("Optional verified outcome. Omitted otherwise."),
     links: [
       {
@@ -179,5 +185,6 @@ export const playground: PlaygroundProject[] = [
   },
 ];
 
-export const playgroundReposNote = pending("Public GitHub repository links for Playground projects, if any.");
-
+export const playgroundReposNote = pending(
+  "Public GitHub repository links for Playground projects, if any.",
+);
