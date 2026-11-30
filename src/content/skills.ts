@@ -14,26 +14,26 @@ export const skillGroups: SkillGroup[] = [
       { name: "TypeScript", icon: "typescript.svg" },
       { name: "JavaScript", icon: "javascript.png" },
       { name: "Python", icon: "python.png" },
+    ],
+  },
+  {
+    group: "Frontend",
+    skills: [
+      { name: "React", icon: "react.png" },
+      { name: "Redux Toolkit", icon: "redux.svg" },
+      { name: "Tailwind CSS", icon: "tailwind.png" },
       { name: "HTML5", icon: "html.png" },
       { name: "CSS3", icon: "css.png" },
     ],
   },
   {
-    group: "Frontend & cross-platform",
-    skills: [
-      { name: "React", icon: "react.png" },
-      { name: "Redux Toolkit", icon: "redux.svg" },
-      { name: "Tailwind CSS", icon: "tailwind.png" },
-      { name: "Electron", icon: "electron.svg" },
-      { name: "Capacitor", icon: "capacitor.svg" },
-    ],
-  },
-  {
-    group: "Backend",
+    group: "Backend & cross-platform",
     skills: [
       { name: "Node.js", icon: "nodejs.png" },
       { name: "Express", icon: "express.png" },
       { name: "NestJS", icon: "nestjs.png" },
+      { name: "Electron", icon: "electron.svg" },
+      { name: "Capacitor", icon: "capacitor.svg" },
     ],
   },
   {

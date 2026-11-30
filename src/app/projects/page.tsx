@@ -36,7 +36,8 @@ export default function ProjectsPage() {
               Things I’ve <span className="serif-accent">built</span>
             </h1>
             <p className="text-body-l text-fg-2">
-              Web apps, websites and UI/UX design, each with a live demo or prototype or link you can open.
+              Web apps, websites and UI/UX design, each with a live demo or prototype or link you
+              can open.
             </p>
           </header>
 

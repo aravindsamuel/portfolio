@@ -4,7 +4,6 @@
  *   npm run content:check -- --strict → exit 1 if anything is pending (use before launch)
  */
 import { profile } from "../src/content/profile";
-import { experience } from "../src/content/experience";
 
 type Found = { path: string; note: string };
 
@@ -22,17 +21,6 @@ function walk(value: unknown, path: string, out: Found[]) {
 
 const found: Found[] = [];
 walk(profile, "profile", found);
-
-// Year-only dates: the résumé gives no month, so no exact duration is shown.
-for (const role of experience) {
-  if (!role.start.month)
-    found.push({
-      path: `${role.company}.start`,
-      note: "Start month (résumé gives the year only).",
-    });
-  if (role.end !== "present" && !role.end.month)
-    found.push({ path: `${role.company}.end`, note: "End month (résumé gives the year only)." });
-}
 
 console.log(`\nPending content: ${found.length} item(s)\n`);
 for (const f of found) console.log(`• ${f.path}: ${f.note}`);

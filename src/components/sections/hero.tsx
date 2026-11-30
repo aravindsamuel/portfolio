@@ -2,16 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { known } from "@/content/fact";
 import { portraitImage } from "@/content/images";
+import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
+import { nowYearMonth } from "@/lib/dates";
+import { LiveDuration } from "@/components/ui/live-duration";
 import { Arrow, buttonClasses } from "@/components/ui/button";
 import { DownloadIcon, socialIcons } from "@/components/ui/icons";
 import { TypedRoles } from "./typed-roles";
 
 export function Hero() {
   const resume = known(profile.resume);
+  const builtAt = nowYearMonth();
 
   return (
-    <section aria-labelledby="hero-title" className="pt-10 pb-8 md:pt-20">
+    <section aria-labelledby="hero-title" className="overflow-x-clip pt-10 pb-8 md:pt-20">
       <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
         <div className="grid content-start gap-7">
           <div className="grid gap-4">
@@ -30,7 +34,9 @@ export function Hero() {
             className="max-w-[54ch] text-body-l text-fg-2 motion-safe:animate-rise"
             style={{ animationDelay: "140ms" }}
           >
-            {profile.intro}
+            {profile.intro.before}
+            <LiveDuration roles={experience} builtAt={builtAt} style="long" />
+            {profile.intro.after}
           </p>
 
           <div
@@ -109,19 +115,6 @@ export function Hero() {
             className="absolute top-[12%] right-[4%] size-3 rounded-full bg-violet-hi shadow-[0_0_20px_4px_rgb(176_140_255/0.6)]"
           />
         </figure>
-      </div>
-
-      <div className="container-page mt-16 md:mt-20">
-        <dl className="glass grid">
-          {profile.highlights.map((item) => (
-            <div key={item.label} className="px-6 py-5 md:px-8 md:py-6">
-              <dt className="text-label text-fg-3">{item.label}</dt>
-              <dd className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-fg md:text-[1.75rem]">
-                {item.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

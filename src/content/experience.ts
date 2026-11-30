@@ -3,8 +3,11 @@
  * own points, lightly tightened. No metrics have been added.
  */
 
-/** `month` is 1–12. It is omitted when the résumé gives only the year. */
-export type YearMonth = { year: number; month?: number };
+/**
+ * `month` is 1–12. Total experience is calculated from these dates (see
+ * experienceMonths in src/lib/dates.ts), so adding a role updates it.
+ */
+export type YearMonth = { year: number; month: number };
 
 export type CompanyLogo = "knothost" | "valleypoint" | "tekplay";
 
@@ -26,7 +29,7 @@ export const experience: Role[] = [
     logo: "knothost",
     title: "Full Stack Software Engineer",
     focus: "Primary developer, KnotHost Accounting Software",
-    start: { year: 2025 },
+    start: { year: 2025, month: 10 },
     end: "present",
     bullets: [
       "Architected and built KnotHost Accounting, a multi-tenant, offline-first accounting and business management platform, owning the backend architecture and most of the frontend engineering.",
@@ -53,7 +56,7 @@ export const experience: Role[] = [
     logo: "valleypoint",
     title: "Full Stack Developer",
     start: { year: 2024, month: 8 },
-    end: { year: 2025 },
+    end: { year: 2025, month: 9 },
     bullets: [
       "Developed and maintained responsive UIs, dashboards and internal tools with React and TypeScript.",
       "Built backend REST APIs with NestJS microservices, TypeORM and PostgreSQL.",
@@ -75,6 +78,3 @@ export const experience: Role[] = [
     stack: ["React", "Node.js", "Sequelize"],
   },
 ];
-
-/** The résumé's own figure. Shown instead of a computed total because two dates are year-only. */
-export const totalExperience = "3 years";

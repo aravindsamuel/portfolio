@@ -23,11 +23,12 @@ export const profile = {
   roles: ["Full stack engineer", "Backend developer", "Frontend developer", "Web designer"],
 
   /** From the résumé profile summary. */
-  intro:
-    "Full stack software engineer with 3 years of professional experience building web applications, backend systems and offline-first business software for web, desktop and mobile.",
-
-  /** Hero highlights. Every value is stated on the résumé. */
-  highlights: [{ value: "Web · Desktop · Mobile", label: "Platforms built for" }],
+  /** The duration between the two parts is calculated from the experience dates. */
+  intro: {
+    before: "Full stack software engineer with ",
+    after:
+      " of professional experience building web applications, backend systems and offline-first business software for web, desktop and mobile.",
+  },
 
   email: verified("aravindsamuel33@gmail.com") as Fact<string>,
 
