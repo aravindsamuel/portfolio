@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { known } from "@/content/fact";
 import { profile } from "@/content/profile";
@@ -137,14 +138,20 @@ export function SiteNav() {
                     data-sound="click"
                     aria-current={isPage ? "page" : isActive ? "location" : undefined}
                     className={cn(
-                      "relative inline-flex min-h-11 items-center px-2.5 text-sm transition-colors duration-200",
-                      "after:absolute after:inset-x-2.5 after:bottom-2.5 after:h-px after:origin-left after:bg-violet-hi after:transition-transform after:duration-300 after:ease-(--ease-out)",
-                      isActive
-                        ? "text-fg after:scale-x-100"
-                        : "text-fg-2 after:scale-x-0 hover:text-fg",
+                      "relative inline-flex min-h-11 items-center px-3 text-sm transition-colors duration-200",
+                      isActive ? "text-fg" : "text-fg-2 hover:text-fg",
                     )}
                   >
-                    {item.label}
+                    {isActive ? (
+                      // Slides from link to link as the active section changes.
+                      <motion.span
+                        layoutId="nav-active"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-x-0.5 inset-y-1.5 rounded-full border border-violet-hi/25 bg-violet/15"
+                      />
+                    ) : null}
+                    <span className="relative">{item.label}</span>
                   </Link>
                 </li>
               );

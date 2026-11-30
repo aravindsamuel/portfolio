@@ -9,6 +9,7 @@ import { LiveDuration } from "@/components/ui/live-duration";
 import { Arrow, buttonClasses } from "@/components/ui/button";
 import { DownloadIcon, socialIcons } from "@/components/ui/icons";
 import { TypedRoles } from "./typed-roles";
+import { HeroGlobe } from "@/components/motion/hero-globe";
 
 export function Hero() {
   const resume = known(profile.resume);
@@ -89,7 +90,7 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Portrait with orbit rings. */}
+        {/* Portrait with orbit rings and a 3D particle globe. */}
         <figure className="relative mx-auto grid aspect-square w-full max-w-[300px] place-items-center sm:max-w-[420px]">
           <span aria-hidden="true" className="orbit inset-0" />
           <span
@@ -100,6 +101,8 @@ export function Hero() {
             aria-hidden="true"
             className="absolute inset-[16%] rounded-full bg-violet/40 blur-3xl"
           />
+          {/* 3D particle globe (Three.js), loaded after first paint. */}
+          <HeroGlobe className="absolute -inset-[6%]" />
           <div className="relative aspect-square w-[72%] overflow-hidden rounded-full border border-white/15 bg-black shadow-[0_30px_80px_-30px_rgb(127_39_255/0.7)]">
             <Image
               src={portraitImage}

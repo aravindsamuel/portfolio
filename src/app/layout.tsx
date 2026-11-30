@@ -4,6 +4,8 @@ import "./globals.css";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SoundEffects } from "@/components/sound/sound-effects";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({
@@ -49,9 +51,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <SiteNav />
-        {children}
-        <SiteFooter />
+        <MotionProvider>
+          <ScrollProgress />
+          <SiteNav />
+          {children}
+          <SiteFooter />
+        </MotionProvider>
         <SoundEffects />
       </body>
     </html>
