@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/content/projects";
+import { describeCategories, projects } from "@/content/projects";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { Eyebrow } from "@/components/ui/section";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Projects by Aravind A: web apps built with React and JavaScript, a restaurant website and a Figma UI/UX design, each with a live demo or prototype.",
+  description: `Projects by Aravind A: ${describeCategories()}, each with a live demo, prototype or link.`,
 };
 
 export default function ProjectsPage() {
@@ -36,8 +35,8 @@ export default function ProjectsPage() {
               Things I’ve <span className="serif-accent">built</span>
             </h1>
             <p className="text-body-l text-fg-2">
-              Web apps, websites and UI/UX design, each with a live demo or prototype or link you
-              can open.
+              {projects.length} {projects.length === 1 ? "project" : "projects"}, each with a live
+              demo, prototype or link you can open.
             </p>
           </header>
 

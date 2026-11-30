@@ -1,7 +1,8 @@
 import Image from "next/image";
-import type { Project } from "@/content/projects";
+import { linkLabels, type Project } from "@/content/projects";
 import { projectImages } from "@/content/images";
 import { Arrow } from "@/components/ui/button";
+import { PlayIcon } from "@/components/ui/icons";
 
 export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   return (
@@ -41,15 +42,25 @@ export function ProjectCard({ project, priority }: { project: Project; priority?
             </li>
           ))}
         </ul>
-        <a
-          href={project.link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-flex h-10 w-fit items-center gap-2 rounded-full bg-violet px-4 text-sm font-medium text-white transition-colors hover:bg-violet-press"
-        >
-          {project.link.label} <Arrow>↗</Arrow>
-          <span className="sr-only"> of {project.title} (opens in a new tab)</span>
-        </a>
+        <div className="mt-auto flex flex-wrap gap-2">
+          {project.links.map((link, i) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                i === 0
+                  ? "inline-flex h-10 items-center gap-2 rounded-full bg-violet px-4 text-sm font-medium text-white transition-colors hover:bg-violet-press"
+                  : "inline-flex h-10 items-center gap-2 rounded-full border border-line-2 bg-white/[0.03] px-4 text-sm font-medium text-fg transition-colors hover:border-fg-2"
+              }
+            >
+              {link.kind === "video" ? <PlayIcon className="size-3.5" /> : null}
+              {link.label ?? linkLabels[link.kind]} <Arrow>↗</Arrow>
+              <span className="sr-only"> of {project.title} (opens in a new tab)</span>
+            </a>
+          ))}
+        </div>
       </div>
     </article>
   );

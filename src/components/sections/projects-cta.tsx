@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects } from "@/content/projects";
+import { describeCategories, projects } from "@/content/projects";
 import { Arrow } from "@/components/ui/button";
 
 /** Home-page pointer to the projects page. No projects are featured here. */
@@ -21,8 +21,8 @@ export function ProjectsCta() {
               See what I’ve <span className="serif-accent">built</span>
             </span>
             <span className="max-w-[52ch] text-fg-2">
-              {projects.length} projects, each with a live demo or prototype: web apps, a website
-              and a UI/UX design.
+              {projects.length} {projects.length === 1 ? "project" : "projects"}, each with a live
+              demo, prototype or link: {describeCategories()}.
             </span>
           </span>
           {/* Rotating rings, after the previous site's PROJECTS button. */}

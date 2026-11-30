@@ -16,6 +16,22 @@ export type ImageKey =
 
 export type ProjectCategory = "Web app" | "Website" | "UI/UX design";
 
+export type LinkKind = "demo" | "prototype" | "video" | "link";
+
+export type ProjectLink = {
+  kind: LinkKind;
+  href: string;
+  /** Optional custom button text; defaults to the kind's label. */
+  label?: string;
+};
+
+export const linkLabels: Record<LinkKind, string> = {
+  demo: "Live demo",
+  prototype: "Prototype",
+  video: "Watch video",
+  link: "View project",
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -24,7 +40,11 @@ export type Project = {
   stack: string[];
   image: ImageKey;
   alt: string;
-  link: { label: string; href: string };
+  /**
+   * One or more links. The first is the main button. Add a YouTube walkthrough as
+   * `{ kind: "video", href: "https://youtu.be/…" }`.
+   */
+  links: ProjectLink[];
 };
 
 export const projects: Project[] = [
@@ -37,7 +57,7 @@ export const projects: Project[] = [
     stack: ["React", "JavaScript", "Bootstrap", "CSS3"],
     image: "ecommerce",
     alt: "Ecommerce storefront with a search bar and a grid of laptop listings.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/Ecommerce/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/Ecommerce/" }],
   },
   {
     slug: "admin-dashboard",
@@ -48,7 +68,7 @@ export const projects: Project[] = [
     stack: ["React", "REST API", "JavaScript", "CSS3"],
     image: "admin-dashboard",
     alt: "Admin dashboard with summary cards, a revenue gauge and a monthly revenue chart.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/admin/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/admin/" }],
   },
   {
     slug: "speech-recognition",
@@ -58,7 +78,7 @@ export const projects: Project[] = [
     stack: ["React", "Web Speech API", "JavaScript"],
     image: "speech-recognition",
     alt: "Speech-to-text app with a language selector and start, stop and copy buttons.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/SpeechRecognition/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/SpeechRecognition/" }],
   },
   {
     slug: "income-expense-tracker",
@@ -68,7 +88,7 @@ export const projects: Project[] = [
     stack: ["JavaScript", "HTML5", "CSS3"],
     image: "income-expense-tracker",
     alt: "Income expense tracker with a balance, income and expense totals, and an add-transaction form.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/IncomeExpenseTracker/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/IncomeExpenseTracker/" }],
   },
   {
     slug: "project-manager",
@@ -78,7 +98,7 @@ export const projects: Project[] = [
     stack: ["React", "Tailwind CSS", "JavaScript"],
     image: "project-manager",
     alt: "Project manager with a projects sidebar and an empty state for creating a project.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/ProjectManager/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/ProjectManager/" }],
   },
   {
     slug: "investment-calculator",
@@ -88,7 +108,7 @@ export const projects: Project[] = [
     stack: ["React", "JavaScript", "CSS3"],
     image: "investment-calculator",
     alt: "Investment calculator with four inputs and a year-by-year results table.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/InvestmentCalculator/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/InvestmentCalculator/" }],
   },
   {
     slug: "indo-italian-restaurant",
@@ -99,10 +119,7 @@ export const projects: Project[] = [
     stack: ["HTML5", "CSS3", "JavaScript"],
     image: "indo-italian-restaurant",
     alt: "Indo-Italian restaurant website hero with a dish photo and an Order Now button.",
-    link: {
-      label: "Live demo",
-      href: "https://aravindsamuel.github.io/indoitalianrestaurant/",
-    },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/indoitalianrestaurant/" }],
   },
   {
     slug: "tic-tac-toe",
@@ -112,7 +129,7 @@ export const projects: Project[] = [
     stack: ["React", "Tailwind CSS"],
     image: "tic-tac-toe",
     alt: "Tic Tac Toe game with two player labels and a 3×3 board.",
-    link: { label: "Live demo", href: "https://aravindsamuel.github.io/tic-tac-toe/" },
+    links: [{ kind: "demo", href: "https://aravindsamuel.github.io/tic-tac-toe/" }],
   },
   {
     slug: "coffee-machine",
@@ -122,9 +139,28 @@ export const projects: Project[] = [
     stack: ["Figma"],
     image: "coffee-machine",
     alt: "Prototype flows for the coffee machine app in the Figma editor.",
-    link: {
-      label: "Figma prototype",
-      href: "https://www.figma.com/proto/DidS2NHRmeunT4qHKKdyGs/Sharon-coffee-machine?node-id=304-85&p=f&viewport=21%2C542%2C0.66&t=6uYW1SDocnbKhPcj-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=243%3A15&show-proto-sidebar=1",
-    },
+    links: [
+      {
+        kind: "prototype",
+        label: "Figma prototype",
+        href: "https://www.figma.com/proto/DidS2NHRmeunT4qHKKdyGs/Sharon-coffee-machine?node-id=304-85&p=f&viewport=21%2C542%2C0.66&t=6uYW1SDocnbKhPcj-0&scaling=scale-down&content-scaling=fixed&starting-point-node-id=243%3A15&show-proto-sidebar=1",
+      },
+    ],
   },
 ];
+
+const categoryPhrases: Record<ProjectCategory, [one: string, many: string]> = {
+  "Web app": ["a web app", "web apps"],
+  Website: ["a website", "websites"],
+  "UI/UX design": ["a UI/UX design", "UI/UX designs"],
+};
+
+/** "web apps, a website and a UI/UX design", built from the project list. */
+export function describeCategories(list: readonly Project[] = projects): string {
+  const counts = new Map<ProjectCategory, number>();
+  for (const p of list) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+  const parts = [...counts].map(([c, n]) => categoryPhrases[c][n === 1 ? 0 : 1]);
+  return parts.length > 1
+    ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`
+    : (parts[0] ?? "");
+}
