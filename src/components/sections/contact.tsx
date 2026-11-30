@@ -2,7 +2,6 @@ import { known } from "@/content/fact";
 import { profile } from "@/content/profile";
 import { Arrow } from "@/components/ui/button";
 import { MailIcon, socialIcons } from "@/components/ui/icons";
-import { PendingMarker } from "@/components/ui/pending";
 import { Section } from "@/components/ui/section";
 import { CopyEmail } from "@/components/sections/copy-email";
 
@@ -43,11 +42,6 @@ export function Contact() {
               </a>
             </div>
           ) : null}
-          <PendingMarker
-            block
-            className="relative"
-            note="Contact form (Stage 6): server-side route on Vercel with validation, honeypot, rate limit and email provider."
-          />
         </div>
 
         <ul aria-label="Profiles" className="grid content-start gap-3 lg:col-span-5">

@@ -1,4 +1,4 @@
-import { pending, verified, type Fact } from "./fact";
+import { verified, type Fact } from "./fact";
 
 /**
  * Sources: résumé `aravind_updated_v1.pdf` (Nov 2026) and the previous site
@@ -9,7 +9,6 @@ export type SocialLink = { label: "GitHub" | "LinkedIn" | "LeetCode"; href: stri
 
 export type EducationItem = {
   title: string;
-  field?: Fact<string>;
   institution: string;
   period: string;
   detail?: string;
@@ -28,16 +27,7 @@ export const profile = {
     "Full stack software engineer with 3 years of professional experience building web applications, backend systems and offline-first business software for web, desktop and mobile.",
 
   /** Hero highlights. Every value is stated on the résumé. */
-  highlights: [
-    { value: "3 yrs", label: "Professional experience" },
-    { value: "3", label: "Companies" },
-    { value: "Web · Desktop · Mobile", label: "Platforms built for" },
-  ],
-
-  availability: pending(
-    "Availability wording, e.g. “Open to full-time roles”, or keep hidden.",
-  ) as Fact<string>,
-  location: pending("City to show publicly, or keep hidden.") as Fact<string>,
+  highlights: [{ value: "Web · Desktop · Mobile", label: "Platforms built for" }],
 
   email: verified("aravindsamuel33@gmail.com") as Fact<string>,
 
@@ -70,7 +60,6 @@ export const profile = {
   education: [
     {
       title: "Bachelor of Engineering (B.E.)",
-      field: pending("Field of study for the B.E. (not stated on the résumé).") as Fact<string>,
       institution: "Anand Institute of Higher Technology",
       period: "2018 – 2022",
       detail: "CGPA 8.34",

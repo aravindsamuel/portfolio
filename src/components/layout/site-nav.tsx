@@ -9,7 +9,7 @@ import { navItems, sectionHref } from "@/lib/nav";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
 import { Wordmark } from "@/components/ui/wordmark";
-import { SoundToggle } from "@/components/sound/sound-toggle";
+import { ResumeIcon } from "@/components/ui/icons";
 
 const resume = known(profile.resume);
 const email = known(profile.email);
@@ -157,13 +157,13 @@ export function SiteNav() {
                 href={resume.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden min-h-11 items-center text-sm text-fg-2 transition-colors hover:text-fg lg:inline-flex"
+                className="hidden min-h-11 items-center gap-1.5 text-sm text-fg-2 transition-colors hover:text-fg lg:inline-flex"
               >
-                Résumé <span aria-hidden="true">&nbsp;↗</span>
+                <ResumeIcon className="size-4" />
+                Résumé <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             ) : null}
-            <SoundToggle />
             <ButtonLink
               href={sectionHref("contact")}
               size="sm"
@@ -175,7 +175,6 @@ export function SiteNav() {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
-            <SoundToggle />
             <button
               ref={toggleRef}
               type="button"
@@ -233,9 +232,10 @@ export function SiteNav() {
                   href={resume.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-14 items-center text-xl text-fg-2"
+                  className="flex min-h-14 items-center gap-2 text-xl text-fg-2"
                 >
-                  Résumé <span aria-hidden="true">&nbsp;↗</span>
+                  <ResumeIcon className="size-5" />
+                  Résumé <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (PDF, opens in a new tab)</span>
                 </a>
               </li>

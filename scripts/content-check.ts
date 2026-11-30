@@ -33,10 +33,6 @@ for (const role of experience) {
   if (role.end !== "present" && !role.end.month)
     found.push({ path: `${role.company}.end`, note: "End month (résumé gives the year only)." });
 }
-found.push({
-  path: "contact",
-  note: "Contact form (Stage 6): server-side route, validation, spam protection, email provider.",
-});
 
 console.log(`\nPending content: ${found.length} item(s)\n`);
 for (const f of found) console.log(`• ${f.path}: ${f.note}`);

@@ -1,6 +1,5 @@
 import { known } from "@/content/fact";
 import { profile } from "@/content/profile";
-import { FactView } from "@/components/ui/pending";
 import { Section } from "@/components/ui/section";
 
 /** The previous site's About Me and My Journey, plus education and current role. */
@@ -34,14 +33,7 @@ export function About() {
         {profile.education.map((item) => (
           <div key={item.title} className="glass grid content-start gap-2 p-7 lg:col-span-7">
             <p className="text-label text-fg-3">Education</p>
-            <h3 className="text-lg font-medium">
-              {item.title}
-              {item.field ? (
-                <FactView fact={item.field} markerClassName="mt-1">
-                  {(field) => <span>, {field}</span>}
-                </FactView>
-              ) : null}
-            </h3>
+            <h3 className="text-lg font-medium">{item.title}</h3>
             <p className="text-sm text-fg-2">
               {item.institution}
               <span className="text-fg-3">
@@ -59,9 +51,6 @@ export function About() {
             <p className="text-lg font-medium">
               {current.title} <span className="text-fg-3">at</span> {current.company}
             </p>
-            <FactView fact={profile.location}>
-              {(city) => <p className="text-sm text-fg-2">{city}</p>}
-            </FactView>
           </div>
         ) : null}
       </div>

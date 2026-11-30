@@ -5,8 +5,6 @@ import { portraitImage } from "@/content/images";
 import { profile } from "@/content/profile";
 import { Arrow, buttonClasses } from "@/components/ui/button";
 import { DownloadIcon, socialIcons } from "@/components/ui/icons";
-import { FactView } from "@/components/ui/pending";
-import { StatusChip } from "@/components/ui/status-chip";
 import { TypedRoles } from "./typed-roles";
 
 export function Hero() {
@@ -16,10 +14,6 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="pt-10 pb-8 md:pt-20">
       <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
         <div className="grid content-start gap-7">
-          <FactView fact={profile.availability}>
-            {(text) => <StatusChip>{text}</StatusChip>}
-          </FactView>
-
           <div className="grid gap-4">
             <h1 id="hero-title" className="text-display-xl motion-safe:animate-rise">
               Hi, I’m <span className="text-gradient">{profile.shortName}</span>
@@ -118,7 +112,7 @@ export function Hero() {
       </div>
 
       <div className="container-page mt-16 md:mt-20">
-        <dl className="glass grid divide-y divide-white/[0.07] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <dl className="glass grid">
           {profile.highlights.map((item) => (
             <div key={item.label} className="px-6 py-5 md:px-8 md:py-6">
               <dt className="text-label text-fg-3">{item.label}</dt>
