@@ -69,7 +69,7 @@ export const experience: Role[] = [
     company: "Tekplay Systems Limited",
     logo: "tekplay",
     title: "React Developer",
-    start: { year: 2023, month: 12 },
+    start: { year: 2023, month: 11 },
     end: { year: 2024, month: 4 },
     bullets: [
       "Built master screens and UI workflows for the HRMS modules of the Tekplay ERP application.",
