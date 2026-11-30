@@ -46,7 +46,7 @@ export function Skills() {
           My <span className="serif-accent">toolkit</span>
         </>
       }
-      intro={<p>The languages, frameworks and tools I work with, grouped as on my résumé.</p>}
+      intro={<p>The languages, frameworks and tools I work with, grouped as on my resume.</p>}
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-6">
         {skillGroups.map((group, i) => (

@@ -35,7 +35,7 @@ export function SiteFooter() {
                   className={`${linkClass} gap-1.5`}
                 >
                   <ResumeIcon className="size-4" />
-                  Résumé <span aria-hidden="true">↗</span>
+                  Resume <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (PDF, opens in a new tab)</span>
                 </a>
               </li>

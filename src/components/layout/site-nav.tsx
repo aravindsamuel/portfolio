@@ -160,7 +160,7 @@ export function SiteNav() {
                 className="hidden min-h-11 items-center gap-1.5 text-sm text-fg-2 transition-colors hover:text-fg lg:inline-flex"
               >
                 <ResumeIcon className="size-4" />
-                Résumé <span aria-hidden="true">↗</span>
+                Resume <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             ) : null}
@@ -235,7 +235,7 @@ export function SiteNav() {
                   className="flex min-h-14 items-center gap-2 text-xl text-fg-2"
                 >
                   <ResumeIcon className="size-5" />
-                  Résumé <span aria-hidden="true">↗</span>
+                  Resume <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (PDF, opens in a new tab)</span>
                 </a>
               </li>
