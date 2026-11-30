@@ -196,3 +196,6 @@ Needed from you:
 | 4 Home sections | see `git log` | Done. Work and Contact are prepared with pending gaps (Stages 5–6). |
 
 **Budget revision.** Measured first-load JS on the home page is 184 KB gzipped. About 170 KB of that is the Next.js 16 / React 19 runtime, and app code is about 14 KB. The original ≤ 90 KB target isn't reachable on this stack. Proposed new target: framework + app ≤ 190 KB gzipped, with app code ≤ 25 KB, to be re-checked with a bundle analyzer in Stage 9. CSS is 8.6 KB gzipped (target ≤ 12 KB, met).
+| 4b Direction change (2026-11-30) | see `git log` | Done. Per your feedback: interface sounds restored (with a mute toggle), company logos and skill icons restored, previous About text kept as written, featured projects removed from home, all 9 projects on a separate `/projects` page with filters, KnotHost added as the current role from `aravind_updated_v1.pdf`, and a more visual style (glass cards, glow, orbit rings, typed roles). |
+
+**Open items after 4b:** KnotHost start month and ValleyPoint end month (the résumé gives years only); B.E. field of study; availability and location (hidden until given); contact form (Stage 6). `public/resume.pdf` is your new résumé and **includes your phone number**. Replace it if you want a public copy without it.

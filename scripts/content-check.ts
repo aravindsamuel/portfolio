@@ -5,13 +5,6 @@
  */
 import { profile } from "../src/content/profile";
 import { experience } from "../src/content/experience";
-import {
-  featured,
-  playground,
-  coffeeFramesNote,
-  playgroundReposNote,
-} from "../src/content/projects";
-import { skillsPendingNote } from "../src/content/skills";
 
 type Found = { path: string; note: string };
 
@@ -29,21 +22,24 @@ function walk(value: unknown, path: string, out: Found[]) {
 
 const found: Found[] = [];
 walk(profile, "profile", found);
-walk(experience, "experience", found);
-walk(featured, "featured", found);
-walk(playground, "playground", found);
-walk({ coffeeFramesNote, playgroundReposNote }, "notes", found);
-found.push({ path: "skills", note: skillsPendingNote });
 
-// Collapse identical notes (e.g. the per-project "Year built.").
-const grouped = new Map<string, string[]>();
-for (const f of found) grouped.set(f.note, [...(grouped.get(f.note) ?? []), f.path]);
-
-console.log(`\nPending content: ${found.length} item(s) in ${grouped.size} group(s)\n`);
-for (const [note, paths] of grouped) {
-  console.log(`• ${note}`);
-  for (const p of paths) console.log(`    ${p}`);
+// Year-only dates: the résumé gives no month, so no exact duration is shown.
+for (const role of experience) {
+  if (!role.start.month)
+    found.push({
+      path: `${role.company}.start`,
+      note: "Start month (résumé gives the year only).",
+    });
+  if (role.end !== "present" && !role.end.month)
+    found.push({ path: `${role.company}.end`, note: "End month (résumé gives the year only)." });
 }
+found.push({
+  path: "contact",
+  note: "Contact form (Stage 6): server-side route, validation, spam protection, email provider.",
+});
+
+console.log(`\nPending content: ${found.length} item(s)\n`);
+for (const f of found) console.log(`• ${f.path}: ${f.note}`);
 console.log("");
 
 if (process.argv.includes("--strict") && found.length > 0) {

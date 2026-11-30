@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { SoundEffects } from "@/components/sound/sound-effects";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({
@@ -20,11 +21,11 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aravind A · Full-stack engineer",
+    default: "Aravind A · Full Stack Software Engineer",
     template: "%s · Aravind A",
   },
   description:
-    "Aravind A is a full-stack engineer building production web applications with React, TypeScript, NestJS, PostgreSQL and AWS.",
+    "Aravind A is a full stack software engineer building web applications, backend systems and offline-first business software with React, TypeScript, Node.js and PostgreSQL.",
 };
 
 export const viewport: Viewport = {
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
       <body>
+        <div aria-hidden="true" className="atmosphere" />
         <div id="top" />
         <a
           href="#main"
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteNav />
         {children}
         <SiteFooter />
+        <SoundEffects />
       </body>
     </html>
   );

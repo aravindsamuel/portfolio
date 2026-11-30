@@ -1,10 +1,22 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/**
- * Every home section shares one header: mono label in columns 1–3,
- * headline in columns 4–10, optional meta right-aligned.
- */
+/** Small pill label used above section titles. */
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p
+      className={cn(
+        "inline-flex w-fit items-center gap-2 rounded-full border border-violet-hi/25 bg-violet/10 px-3 py-1 text-label text-violet-hi",
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-violet-hi" />
+      {children}
+    </p>
+  );
+}
+
+/** Every home section shares one header: eyebrow, title, optional meta and intro. */
 export function Section({
   id,
   label,
@@ -24,29 +36,17 @@ export function Section({
 }) {
   const headingId = `${id}-title`;
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className={cn("border-t border-line pt-14 pb-24 md:pt-16 lg:pb-36", className)}
-    >
+    <section id={id} aria-labelledby={headingId} className={cn("py-20 md:py-28", className)}>
       <div className="container-page">
-        <header className="reveal mb-10 grid-page items-end gap-y-4 md:mb-14">
-          <p className="col-span-full text-label text-fg-3 lg:col-span-3 lg:self-start lg:pt-3">
-            {label}
-          </p>
-          <h2 id={headingId} className="col-span-full text-display-l md:col-span-6 lg:col-span-7">
-            {title}
-          </h2>
-          {meta ? (
-            <p className="col-span-full text-data text-fg-3 md:col-span-2 md:justify-self-end lg:col-span-2">
-              {meta}
-            </p>
-          ) : null}
-          {intro ? (
-            <div className="col-span-full max-w-[62ch] text-fg-2 lg:col-start-4 lg:col-end-11">
-              {intro}
-            </div>
-          ) : null}
+        <header className="reveal mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-14">
+          <div className="grid max-w-[46rem] gap-4">
+            <Eyebrow>{label}</Eyebrow>
+            <h2 id={headingId} className="text-display-l">
+              {title}
+            </h2>
+            {intro ? <div className="max-w-[62ch] text-fg-2">{intro}</div> : null}
+          </div>
+          {meta ? <div className="text-data text-fg-3">{meta}</div> : null}
         </header>
         {children}
       </div>

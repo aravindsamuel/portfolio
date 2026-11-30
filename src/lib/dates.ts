@@ -1,18 +1,10 @@
-import type { Role, YearMonth } from "@/content/experience";
+import type { YearMonth } from "@/content/experience";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function nowYearMonth(date = new Date()): YearMonth {
-  return { year: date.getFullYear(), month: date.getMonth() + 1 };
-}
-
-/** Months in a role, counting the first and last month (Dec 2023 – Apr 2024 = 5). */
+/** Months between two exact dates, counting both ends (Dec 2023 – Apr 2024 = 5). */
 export function monthsInclusive(start: YearMonth, end: YearMonth): number {
-  return (end.year - start.year) * 12 + (end.month - start.month) + 1;
-}
-
-export function roleMonths(role: Role, now = nowYearMonth()): number {
-  return monthsInclusive(role.start, role.end === "present" ? now : role.end);
+  return (end.year - start.year) * 12 + ((end.month ?? 1) - (start.month ?? 1)) + 1;
 }
 
 export function formatDuration(totalMonths: number): string {
@@ -24,15 +16,12 @@ export function formatDuration(totalMonths: number): string {
   return parts.join(" ");
 }
 
+/** "Aug 2024", or "2025" when only the year is known. */
 export function formatYearMonth(ym: YearMonth): string {
-  return `${MONTHS[ym.month - 1]} ${ym.year}`;
+  return ym.month ? `${MONTHS[ym.month - 1]} ${ym.year}` : String(ym.year);
 }
 
-export function formatRange(role: Role): string {
-  return `${formatYearMonth(role.start)} – ${role.end === "present" ? "Present" : formatYearMonth(role.end)}`;
-}
-
-/** ISO date-time value for <time dateTime>. */
+/** Value for <time dateTime>. */
 export function isoYearMonth(ym: YearMonth): string {
-  return `${ym.year}-${String(ym.month).padStart(2, "0")}`;
+  return ym.month ? `${ym.year}-${String(ym.month).padStart(2, "0")}` : String(ym.year);
 }

@@ -1,98 +1,130 @@
 import Image from "next/image";
+import Link from "next/link";
 import { known } from "@/content/fact";
 import { portraitImage } from "@/content/images";
 import { profile } from "@/content/profile";
-import { sectionHref } from "@/lib/nav";
-import { Arrow, ButtonLink } from "@/components/ui/button";
-import { Frame } from "@/components/ui/frame";
-import { FactView, PendingMarker } from "@/components/ui/pending";
+import { Arrow, buttonClasses } from "@/components/ui/button";
+import { DownloadIcon, socialIcons } from "@/components/ui/icons";
+import { FactView } from "@/components/ui/pending";
 import { StatusChip } from "@/components/ui/status-chip";
+import { TypedRoles } from "./typed-roles";
 
 export function Hero() {
   const resume = known(profile.resume);
-  const { headline } = profile;
 
   return (
-    <section aria-labelledby="hero-title" className="pt-10 md:pt-16 lg:pt-20">
-      <div className="container-page grid-page gap-y-8 md:gap-y-10">
-        <p className="col-span-full flex flex-wrap gap-x-4 text-label lg:col-span-9">
-          <span className="text-fg-2">{profile.name}</span>
-          <span className="text-fg-3">— {profile.role}</span>
-          <FactView fact={profile.location}>
-            {(city) => <span className="text-fg-3">· {city}</span>}
+    <section aria-labelledby="hero-title" className="pt-10 pb-8 md:pt-20">
+      <div className="container-page grid items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+        <div className="grid content-start gap-7">
+          <FactView fact={profile.availability}>
+            {(text) => <StatusChip>{text}</StatusChip>}
           </FactView>
-        </p>
 
-        <h1
-          id="hero-title"
-          className="col-span-full text-display-xl motion-safe:animate-rise lg:col-span-9"
-        >
-          {headline.before}
-          <span className="serif-accent text-[1.06em]">{headline.accent}</span>
-          {headline.after}
-        </h1>
+          <div className="grid gap-4">
+            <h1 id="hero-title" className="text-display-xl motion-safe:animate-rise">
+              Hi, I’m <span className="text-gradient">{profile.shortName}</span>
+            </h1>
+            <p
+              className="min-h-[1.3em] text-[clamp(1.375rem,1rem+1.6vw,2.125rem)] leading-tight font-medium tracking-[-0.025em] text-fg-2 motion-safe:animate-rise"
+              style={{ animationDelay: "80ms" }}
+            >
+              <TypedRoles roles={profile.roles} />
+            </p>
+          </div>
 
-        <figure className="col-span-3 col-start-2 w-full max-w-[340px] justify-self-end max-md:order-1 md:col-span-3 md:col-start-6 md:row-start-3 md:max-w-none lg:col-span-3 lg:col-start-10 lg:row-span-4 lg:row-start-1 lg:mt-1 lg:self-start">
-          <Frame animate delayMs={350}>
-            <div className="aspect-[4/5] overflow-hidden border border-line bg-black">
-              <Image
-                src={portraitImage}
-                alt="Portrait of Aravind A"
-                priority
-                placeholder="blur"
-                sizes="(min-width: 1280px) 290px, (min-width: 1024px) 22vw, (min-width: 768px) 32vw, 75vw"
-                className="h-full w-full object-cover object-[50%_20%] grayscale"
-              />
-            </div>
-          </Frame>
-          <figcaption className="mt-3 flex justify-between font-mono text-[0.6875rem] text-fg-3">
-            <span>FIG. 01</span>
-            <span>{profile.name}</span>
-          </figcaption>
-        </figure>
-
-        {/* Intro and actions flow together so the portrait never stretches the gap between them. */}
-        <div className="col-span-full grid content-start gap-8 md:col-span-5 md:row-start-3 lg:col-span-9 lg:row-start-auto">
           <p
-            className="max-w-[52ch] text-body-l text-fg-2 motion-safe:animate-rise"
-            style={{ animationDelay: "120ms" }}
+            className="max-w-[54ch] text-body-l text-fg-2 motion-safe:animate-rise"
+            style={{ animationDelay: "140ms" }}
           >
             {profile.intro}
           </p>
 
           <div
             className="flex flex-wrap items-center gap-3 motion-safe:animate-rise"
-            style={{ animationDelay: "180ms" }}
+            style={{ animationDelay: "200ms" }}
           >
-            <ButtonLink href={sectionHref("work")}>
-              View selected work <Arrow>↓</Arrow>
-            </ButtonLink>
             {resume ? (
-              <ButtonLink href={resume.href} variant="secondary" external>
-                Download résumé <span className="font-mono text-xs text-fg-3">PDF</span>
-              </ButtonLink>
-            ) : (
-              <PendingMarker note="Résumé button appears once a public PDF (no phone number) is added." />
-            )}
-            <FactView fact={profile.availability}>
-              {(text) => <StatusChip className="sm:ml-3">{text}</StatusChip>}
-            </FactView>
+              <a
+                href={resume.href}
+                download="Aravind-A-Resume.pdf"
+                className={buttonClasses(
+                  "primary",
+                  "md",
+                  "rounded-full px-6 shadow-[0_10px_30px_-10px_rgb(127_39_255/0.8)]",
+                )}
+              >
+                <DownloadIcon className="size-4" /> Download CV
+              </a>
+            ) : null}
+            <Link
+              href="/projects"
+              className={buttonClasses("secondary", "md", "rounded-full bg-white/[0.03] px-6")}
+            >
+              View projects <Arrow />
+            </Link>
           </div>
+
+          <ul
+            aria-label="Profiles"
+            className="flex items-center gap-3 motion-safe:animate-rise"
+            style={{ animationDelay: "260ms" }}
+          >
+            {profile.social.map((link) => {
+              const Icon = socialIcons[link.label];
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-hover-sound
+                    className="grid size-11 place-items-center rounded-full border border-line-2 bg-white/[0.03] text-fg-2 transition-[color,border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-violet-hi/60 hover:bg-violet/15 hover:text-fg"
+                  >
+                    <Icon className="size-[18px]" />
+                    <span className="sr-only">{link.label} (opens in a new tab)</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        <dl className="col-span-full mt-6 grid grid-cols-2 border-t border-line max-md:order-2 md:mt-10 md:grid-cols-4">
-          {profile.stack.map((layer, i) => (
-            <div
-              key={layer.layer}
-              className={[
-                "grid content-start gap-1.5 py-5 pr-4",
-                i % 2 === 1 ? "border-l border-line pl-4" : "",
-                i >= 2 ? "border-t border-line md:border-t-0" : "",
-                i === 2 ? "md:border-l md:pl-4" : "",
-              ].join(" ")}
-            >
-              <dt className="text-label text-fg-3">{layer.layer}</dt>
-              <dd className="text-[0.9375rem] font-medium">{layer.items}</dd>
+        {/* Portrait with orbit rings. */}
+        <figure className="relative mx-auto grid aspect-square w-full max-w-[300px] place-items-center sm:max-w-[420px]">
+          <span aria-hidden="true" className="orbit inset-0" />
+          <span
+            aria-hidden="true"
+            className="orbit orbit-reverse inset-[9%] border-solid border-white/[0.07]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-[16%] rounded-full bg-violet/40 blur-3xl"
+          />
+          <div className="relative aspect-square w-[72%] overflow-hidden rounded-full border border-white/15 bg-black shadow-[0_30px_80px_-30px_rgb(127_39_255/0.7)]">
+            <Image
+              src={portraitImage}
+              alt="Portrait of Aravind A"
+              priority
+              placeholder="blur"
+              sizes="(min-width: 1024px) 300px, 70vw"
+              className="h-full w-full object-cover object-[50%_20%] grayscale"
+            />
+          </div>
+          <span
+            aria-hidden="true"
+            className="absolute top-[12%] right-[4%] size-3 rounded-full bg-violet-hi shadow-[0_0_20px_4px_rgb(176_140_255/0.6)]"
+          />
+        </figure>
+      </div>
+
+      <div className="container-page mt-16 md:mt-20">
+        <dl className="glass grid divide-y divide-white/[0.07] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {profile.highlights.map((item) => (
+            <div key={item.label} className="px-6 py-5 md:px-8 md:py-6">
+              <dt className="text-label text-fg-3">{item.label}</dt>
+              <dd className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-fg md:text-[1.75rem]">
+                {item.value}
+              </dd>
             </div>
           ))}
         </dl>

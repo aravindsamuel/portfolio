@@ -1,22 +1,20 @@
 import { About } from "@/components/sections/about";
-import { Capabilities } from "@/components/sections/capabilities";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
-import { Work } from "@/components/sections/work";
+import { ProjectsCta } from "@/components/sections/projects-cta";
+import { Skills } from "@/components/sections/skills";
 
-/** Order follows the questions a hiring manager asks: who, proof, track record, skills, story, contact. */
+/** Projects live on their own page (/projects); the home page links to it. */
 export default function HomePage() {
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <Hero />
-      <div className="mt-20 md:mt-28 lg:mt-32">
-        <Work />
-        <Experience />
-        <Capabilities />
-        <About />
-        <Contact />
-      </div>
+      <About />
+      <Experience />
+      <Skills />
+      <ProjectsCta />
+      <Contact />
     </main>
   );
 }

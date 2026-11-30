@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
 
 /**
- * Old CRA routes now live as sections of the single home page.
+ * Old CRA routes that are now sections of the home page. /projects is still its own page.
  * Permanent redirects keep existing links and bookmarks working.
  */
 const legacyRoutes: Record<string, string> = {
   "/about": "/#about",
-  "/skills": "/#capabilities",
-  "/projects": "/#work",
+  "/skills": "/#skills",
   "/contact": "/#contact",
 };
 

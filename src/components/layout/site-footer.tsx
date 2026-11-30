@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { known } from "@/content/fact";
 import { profile } from "@/content/profile";
-import { navItems, sectionHref } from "@/lib/nav";
+import { navItems } from "@/lib/nav";
 import { Wordmark } from "@/components/ui/wordmark";
 
 const linkClass = "inline-flex min-h-11 items-center text-fg-2 transition-colors hover:text-fg";
@@ -16,14 +16,14 @@ export function SiteFooter() {
       <div className="container-page grid-page gap-y-8 py-10 text-[0.8125rem] text-fg-3 md:py-8">
         <div className="col-span-full grid content-start gap-1 md:col-span-4">
           <Wordmark />
-          <p>{profile.role} · React, NestJS, PostgreSQL, AWS</p>
+          <p>{profile.role} · React, TypeScript, Node.js, PostgreSQL</p>
         </div>
 
         <nav aria-label="Footer" className="col-span-2 md:col-span-2 lg:col-span-4">
           <ul className="grid gap-x-6 lg:flex lg:flex-wrap">
             {navItems.map((item) => (
               <li key={item.id}>
-                <Link href={sectionHref(item.id)} className={linkClass}>
+                <Link href={item.href} className={linkClass}>
                   {item.label}
                 </Link>
               </li>

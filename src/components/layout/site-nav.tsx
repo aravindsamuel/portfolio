@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { known } from "@/content/fact";
 import { profile } from "@/content/profile";
@@ -8,6 +9,7 @@ import { navItems, sectionHref } from "@/lib/nav";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
 import { Wordmark } from "@/components/ui/wordmark";
+import { SoundToggle } from "@/components/sound/sound-toggle";
 
 const resume = known(profile.resume);
 const email = known(profile.email);
@@ -16,6 +18,8 @@ export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const onProjects = pathname === "/projects";
   const headerRef = useRef<HTMLElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -30,7 +34,9 @@ export function SiteNav() {
 
   // Track the section currently in view for aria-current and the underline.
   useEffect(() => {
+    if (onProjects) return;
     const sections = navItems
+      .filter((item) => !item.page)
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
@@ -50,7 +56,7 @@ export function SiteNav() {
       observer.disconnect();
       window.removeEventListener("scroll", onTop);
     };
-  }, []);
+  }, [onProjects]);
 
   const close = useCallback((restoreFocus = true) => {
     setOpen(false);
@@ -122,12 +128,14 @@ export function SiteNav() {
 
           <ul className="hidden items-center gap-1 md:flex lg:gap-3">
             {navItems.map((item) => {
-              const isActive = active === item.id;
+              const isPage = item.page && onProjects;
+              const isActive = isPage || (!onProjects && active === item.id);
               return (
                 <li key={item.id}>
                   <Link
-                    href={sectionHref(item.id)}
-                    aria-current={isActive ? "location" : undefined}
+                    href={item.href}
+                    data-sound="click"
+                    aria-current={isPage ? "page" : isActive ? "location" : undefined}
                     className={cn(
                       "relative inline-flex min-h-11 items-center px-2.5 text-sm transition-colors duration-200",
                       "after:absolute after:inset-x-2.5 after:bottom-2.5 after:h-px after:origin-left after:bg-violet-hi after:transition-transform after:duration-300 after:ease-(--ease-out)",
@@ -143,7 +151,7 @@ export function SiteNav() {
             })}
           </ul>
 
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-3 md:flex">
             {resume ? (
               <a
                 href={resume.href}
@@ -155,21 +163,30 @@ export function SiteNav() {
                 <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             ) : null}
-            <ButtonLink href={sectionHref("contact")} size="sm">
+            <SoundToggle />
+            <ButtonLink
+              href={sectionHref("contact")}
+              size="sm"
+              className="rounded-full"
+              data-sound="click"
+            >
               Let&apos;s talk
             </ButtonLink>
           </div>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => (open ? close() : setOpen(true))}
-            className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line-2 px-4 text-[0.8125rem] text-fg transition-colors hover:border-fg-2 md:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <SoundToggle />
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => (open ? close() : setOpen(true))}
+              className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-line-2 px-4 text-[0.8125rem] text-fg transition-colors hover:border-fg-2 md:hidden"
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </nav>
       </header>
 
@@ -189,12 +206,21 @@ export function SiteNav() {
                 style={{ animationDelay: `${i * 40}ms`, animationDuration: "400ms" }}
               >
                 <Link
-                  href={sectionHref(item.id)}
+                  href={item.href}
+                  data-sound="click"
                   onClick={() => close(false)}
-                  aria-current={active === item.id ? "location" : undefined}
+                  aria-current={
+                    item.page && onProjects
+                      ? "page"
+                      : !onProjects && active === item.id
+                        ? "location"
+                        : undefined
+                  }
                   className={cn(
                     "flex min-h-16 items-center border-b border-line text-[2rem] font-semibold tracking-[-0.035em]",
-                    active === item.id ? "text-violet-hi" : "text-fg",
+                    (item.page ? onProjects : !onProjects && active === item.id)
+                      ? "text-violet-hi"
+                      : "text-fg",
                   )}
                 >
                   {item.label}

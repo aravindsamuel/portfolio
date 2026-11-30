@@ -23,14 +23,14 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <div className="flex max-w-[420px] items-center justify-between gap-3 rounded-sm border border-line-2 py-1.5 pr-1.5 pl-3.5">
+    <div className="flex max-w-[420px] items-center justify-between gap-3 rounded-full border border-line-2 bg-ink-0/60 py-1 pr-1 pl-4">
       <span ref={textRef} className="min-w-0 text-data break-all text-fg">
         {email}
       </span>
       <button
         type="button"
         onClick={copy}
-        className="min-h-11 min-w-16 rounded-xs px-3 font-mono text-xs text-violet-hi transition-colors hover:bg-ink-2"
+        className="min-h-10 min-w-16 rounded-full bg-white/[0.06] px-4 font-mono text-xs text-violet-hi transition-colors hover:bg-white/10"
       >
         {state === "copied" ? "Copied" : state === "selected" ? "Selected" : "Copy"}
       </button>

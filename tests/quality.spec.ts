@@ -9,7 +9,7 @@ function trackErrors(page: Page) {
   return errors;
 }
 
-for (const path of ["/", "/this-page-does-not-exist"]) {
+for (const path of ["/", "/projects", "/this-page-does-not-exist"]) {
   test.describe(`page ${path}`, () => {
     test("no console errors", async ({ page }) => {
       const errors = trackErrors(page);
@@ -45,14 +45,20 @@ for (const path of ["/", "/this-page-does-not-exist"]) {
 test("old routes redirect to home sections", async ({ request }) => {
   for (const [from, to] of [
     ["/about", "/#about"],
-    ["/skills", "/#capabilities"],
-    ["/projects", "/#work"],
+    ["/skills", "/#skills"],
     ["/contact", "/#contact"],
   ] as const) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(308);
     expect(res.headers()["location"], from).toBe(to);
   }
+});
+
+test("projects page lists every project and filters by category", async ({ page }) => {
+  await page.goto("/projects");
+  await expect(page.getByRole("article")).toHaveCount(9);
+  await page.getByRole("button", { name: /UI\/UX design/ }).click();
+  await expect(page.getByRole("article")).toHaveCount(1);
 });
 
 test("production build hides pending markers", async ({ page }) => {
