@@ -1,0 +1,11 @@
+# Netlify needs its Next.js runtime to turn the .next build output into a site.
+# Without it, publishing .next serves Netlify's "Page not found" page.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
