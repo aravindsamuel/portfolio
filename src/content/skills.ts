@@ -1,5 +1,5 @@
 /**
- * Source: "Technical Skills" in résumé `aravind_updated_v1.pdf`, plus Figma
+ * Source: "Technical Skills" in résumé `Aravind_A_Resume.pdf`, plus Figma
  * (used for the Coffee Machine design on the previous site).
  *
  * `icon` is a file in public/skills. Skills without one render as a monogram tile.

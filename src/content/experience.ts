@@ -1,5 +1,5 @@
 /**
- * Source: résumé `aravind_updated_v1.pdf` (Nov 2026). Bullets are the résumé's
+ * Source: résumé `Aravind_A_Resume.pdf` (Dec 2026). Bullets are the résumé's
  * own points, lightly tightened. No metrics have been added.
  */
 

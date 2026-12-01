@@ -47,7 +47,7 @@ export function Hero() {
             {resume ? (
               <a
                 href={resume.href}
-                download="Aravind-A-Resume.pdf"
+                download="Aravind_A_Resume.pdf"
                 className={buttonClasses(
                   "primary",
                   "md",

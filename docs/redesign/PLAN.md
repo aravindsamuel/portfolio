@@ -27,7 +27,7 @@ The redirects go in `next.config.ts`, so old bookmarks and links keep working.
 | Asset | Size / dims | Decision |
 |---|---|---|
 | `src/images/profilepicb&w.jpg` | 632×610 JPEG | **Keep.** Hero portrait. Rename to `portrait.jpg`. A 4:5 crop gives 488×610, a little under 2× for the ~290px hero slot. A higher-resolution original would help (optional). |
-| `public/Aravind-Resume.pdf` | 1 page, includes phone | **Replace** with a public version without the phone number (pending, from you) |
+| `public/Aravind_A_Resume.pdf` | 1 page, includes phone | Current résumé (Dec 2026); older versions removed |
 | `project/Dashboard.png` | 1911×886, 145 KB | **Re-capture.** The current one shows a broken avatar image. |
 | `project/figmaMobile.png` | 1850×992, 203 KB | **Replace** with frames exported from Figma. The current one is a screenshot of the editor. |
 | `project/ecomm_thumb.png`, `IndoItalianRest.png`, `InvestmentCalculator.png`, `speechRecognition.png`, `projectManagement.png`, `IncomeExpenseTracker.png` | 38 KB – 1.5 MB | **Re-capture** at a consistent 2× / 16:9.4 for Playground hover previews (optional), or show the list as text only |
@@ -71,7 +71,7 @@ src/app/            layout, page, work/[slug], api/contact, opengraph-image, sit
 src/components/     ui/ · layout/ · sections/ · work/
 src/content/        profile.ts · experience.ts · skills.ts · projects.ts · case-studies/*.mdx
 src/lib/            motion.ts · seo.ts · cn.ts · content-status.ts
-public/             resume.pdf · icons · og fallback
+public/             Aravind_A_Resume.pdf · icons · og fallback
 tests/              Playwright e2e + axe
 docs/redesign/      this plan, content status
 ```
@@ -198,4 +198,4 @@ Needed from you:
 **Budget revision.** Measured first-load JS on the home page is 184 KB gzipped. About 170 KB of that is the Next.js 16 / React 19 runtime, and app code is about 14 KB. The original ≤ 90 KB target isn't reachable on this stack. Proposed new target: framework + app ≤ 190 KB gzipped, with app code ≤ 25 KB, to be re-checked with a bundle analyzer in Stage 9. CSS is 8.6 KB gzipped (target ≤ 12 KB, met).
 | 4b Direction change (2026-11-30) | see `git log` | Done. Per your feedback: interface sounds restored (with a mute toggle), company logos and skill icons restored, previous About text kept as written, featured projects removed from home, all 9 projects on a separate `/projects` page with filters, KnotHost added as the current role from `aravind_updated_v1.pdf`, and a more visual style (glass cards, glow, orbit rings, typed roles). |
 
-**Open items after 4b:** KnotHost start month and ValleyPoint end month (the résumé gives years only); B.E. field of study; availability and location (hidden until given); contact form (Stage 6). `public/resume.pdf` is your new résumé and **includes your phone number**. Replace it if you want a public copy without it.
+**Open items after 4b:** KnotHost start month and ValleyPoint end month (the résumé gives years only); B.E. field of study; availability and location (hidden until given); contact form (Stage 6). `public/Aravind_A_Resume.pdf` (Dec 2026) is your current résumé and **includes your phone number**. Replace it if you want a public copy without it.

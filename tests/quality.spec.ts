@@ -56,7 +56,7 @@ test("old routes redirect to home sections", async ({ request }) => {
 
 test("projects page lists every project and filters by category", async ({ page }) => {
   await page.goto("/projects");
-  await expect(page.getByRole("article")).toHaveCount(9);
+  await expect(page.getByRole("article")).toHaveCount(12);
   await page.getByRole("button", { name: /UI\/UX design/ }).click();
   await expect(page.getByRole("article")).toHaveCount(1);
 });

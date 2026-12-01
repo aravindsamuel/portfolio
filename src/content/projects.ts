@@ -1,9 +1,14 @@
 /**
- * Sources: résumé `aravind_updated_v1.pdf` (first four projects) and the previous
- * site's projectData (the rest). Image files are referenced by key; see images.ts.
+ * Sources: the YouTube channel and résumé `Aravind_A_Resume.pdf` (Accounting,
+ * QR-Verified Certificates, Wedding Invitation Studio), an earlier résumé (the next
+ * four projects) and the previous site's projectData (the rest). Image files are
+ * referenced by key; see images.ts.
  */
 
 export type ImageKey =
+  | "accounting"
+  | "qr-certificates"
+  | "wedding-rsvp"
   | "admin-dashboard"
   | "ecommerce"
   | "indo-italian-restaurant"
@@ -48,6 +53,47 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // The next three come from the YouTube channel (@aravindsamuel2000); thumbnails are the videos' own.
+  {
+    slug: "accounting",
+    title: "Accounting",
+    category: "Web app",
+    summary:
+      "Full-stack business app for the books, stock, sales, purchasing, Indian GST and CRM. Works offline, and ships as web, desktop and mobile editions.",
+    stack: ["React", "TypeScript", "Express", "PouchDB", "CouchDB", "Electron", "Capacitor"],
+    image: "accounting",
+    alt: "Accounting title card beside a GST invoice preview showing IGST at 18%.",
+    links: [
+      {
+        kind: "video",
+        label: "Watch the series",
+        href: "https://www.youtube.com/playlist?list=PLLRW6ZkO2g98",
+      },
+      { kind: "video", label: "Overview", href: "https://youtu.be/n0Z3iv6rfl0" },
+    ],
+  },
+  {
+    slug: "qr-certificates",
+    title: "QR-Verified Certificates",
+    category: "Web app",
+    summary:
+      "Certificate management platform: design templates, issue PDFs with a unique QR code, and verify any certificate from a phone. Supports correction, renewal, suspension and revocation.",
+    stack: ["React", "TypeScript", "Express", "MongoDB", "Material UI", "pdf-lib"],
+    image: "qr-certificates",
+    alt: "A certificate with a QR code being scanned by a phone that shows Valid.",
+    links: [{ kind: "video", href: "https://youtu.be/iIaP2_KxbEw" }],
+  },
+  {
+    slug: "wedding-rsvp",
+    title: "Wedding Invitation Studio",
+    category: "Web app",
+    summary:
+      "Digital wedding invitations with eight designer templates, a personal link for every guest, mobile RSVP and a dashboard showing who's coming.",
+    stack: ["React", "TypeScript", "Express", "MySQL"],
+    image: "wedding-rsvp",
+    alt: "Wedding Invitation Studio dashboard with guest totals and an RSVP breakdown chart.",
+    links: [{ kind: "video", href: "https://youtu.be/--YCg6ad0ig" }],
+  },
   {
     slug: "ecommerce",
     title: "Ecommerce Website",

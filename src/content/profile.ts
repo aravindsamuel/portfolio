@@ -1,7 +1,7 @@
 import { verified, type Fact } from "./fact";
 
 /**
- * Sources: résumé `aravind_updated_v1.pdf` (Nov 2026) and the previous site
+ * Sources: résumé `Aravind_A_Resume.pdf` (Dec 2026) and the previous site
  * (About Me and My Journey text, kept as written). Nothing here is inferred.
  */
 
@@ -47,8 +47,8 @@ export const profile = {
     },
   ] satisfies SocialLink[],
 
-  /** public/resume.pdf is a copy of assets-source/resume/aravind_updated_v1.pdf. */
-  resume: verified({ href: "/resume.pdf" }) as Fact<{ href: string }>,
+  /** public/Aravind_A_Resume.pdf is a copy of assets-source/resume/Aravind_A_Resume.pdf. */
+  resume: verified({ href: "/Aravind_A_Resume.pdf" }) as Fact<{ href: string }>,
 
   /** The previous site's About section, unchanged. */
   about: {

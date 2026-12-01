@@ -3,6 +3,9 @@ import type { CompanyLogo } from "./experience";
 import type { ImageKey } from "./projects";
 
 import portrait from "@/assets/portrait.jpg";
+import accounting from "@/assets/projects/accounting.jpg";
+import qrCertificates from "@/assets/projects/qr-certificates.jpg";
+import weddingRsvp from "@/assets/projects/wedding-rsvp.jpg";
 import adminDashboard from "@/assets/projects/admin-dashboard.png";
 import coffeeMachine from "@/assets/projects/coffee-machine-figma-editor.png";
 import ecommerce from "@/assets/projects/ecommerce.png";
@@ -20,6 +23,9 @@ import valleypoint from "@/assets/companies/valleypoint.png";
 export const portraitImage = portrait;
 
 export const projectImages: Record<ImageKey, StaticImageData> = {
+  accounting,
+  "qr-certificates": qrCertificates,
+  "wedding-rsvp": weddingRsvp,
   "admin-dashboard": adminDashboard,
   "coffee-machine": coffeeMachine,
   ecommerce,
